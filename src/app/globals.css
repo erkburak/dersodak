@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Ana renk logodan gelir: #0f7490 (600) */
+  --color-brand-50: #edf7fa;
+  --color-brand-100: #d6edf3;
+  --color-brand-200: #b0dce8;
+  --color-brand-300: #7cc3d6;
+  --color-brand-400: #45a3bd;
+  --color-brand-500: #1f89a6;
+  --color-brand-600: #0f7490;
+  --color-brand-700: #0d5f77;
+  --color-brand-800: #104e62;
+  --color-brand-900: #123f50;
+
+  --color-ink: #0f172a;
+  --color-surface: #f7f8fa;
+  --color-line: #e6e8ee;
+
+  --radius-card: 1rem;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 12px 32px rgb(15 23 42 / 0.08);
+
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-brand-100);
+}
+
+/* Markdown ders notu tipografisi */
+.prose-ders {
+  line-height: 1.75;
+  color: #1e293b;
+}
+.prose-ders h1 { font-size: 1.6rem; font-weight: 750; margin: 0.2em 0 0.6em; color: var(--color-ink); letter-spacing: -0.01em; }
+.prose-ders h2 { font-size: 1.2rem; font-weight: 700; margin: 1.6em 0 0.5em; color: var(--color-ink); }
+.prose-ders h3 { font-size: 1.05rem; font-weight: 650; margin: 1.2em 0 0.4em; }
+.prose-ders p { margin: 0.6em 0; }
+.prose-ders ul { list-style: disc; padding-left: 1.4em; margin: 0.6em 0; }
+.prose-ders ol { list-style: decimal; padding-left: 1.4em; margin: 0.6em 0; }
+.prose-ders li { margin: 0.25em 0; }
+.prose-ders strong { color: var(--color-ink); font-weight: 650; }
+.prose-ders blockquote { border-left: 3px solid #f59e0b; background: #fffbeb; padding: 0.6em 1em; border-radius: 0.5rem; margin: 1em 0; }
+.prose-ders code { background: #f1f5f9; padding: 0.1em 0.35em; border-radius: 0.3rem; font-size: 0.9em; }
+.prose-ders pre { background: #0f172a; color: #e2e8f0; padding: 1em; border-radius: 0.75rem; overflow-x: auto; }
+.prose-ders pre code { background: transparent; padding: 0; }
+.prose-ders table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 0.95em; }
+.prose-ders th, .prose-ders td { border: 1px solid var(--color-line); padding: 0.45em 0.7em; text-align: left; }
+.prose-ders th { background: #f8fafc; }
+.prose-ders hr { border-color: var(--color-line); margin: 2em 0; }
+
+.booklet-inline p { margin: 0; }
+
+/* Oyunlaştırma */
+.confetti-piece { animation-name: confetti-fall; animation-timing-function: cubic-bezier(.25,.6,.5,1); animation-fill-mode: both; }
+@keyframes confetti-fall {
+  from { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 1; }
+  to { transform: translate3d(40px, 105vh, 0) rotate(720deg); opacity: 0.9; }
+}
+.wiggle-hover:hover .wiggle { animation: wiggle 0.5s ease-in-out; }
+@keyframes wiggle { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-10deg) } 75% { transform: rotate(10deg) } }
+.flame-pulse { animation: flame 1.8s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes flame { 0%,100% { transform: scale(1) } 50% { transform: scale(1.12) } }
+.ring-progress { transition: stroke-dashoffset 1s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .flame-pulse, .wiggle-hover:hover .wiggle { animation: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-card { break-inside: avoid; }
+  .print-break { break-before: page; }
+  .print-avoid { break-inside: avoid; }
+  main { padding: 0 !important; max-width: none !important; }
+  .booklet { box-shadow: none !important; border: 0 !important; }
+  .booklet-cover { min-height: 90vh !important; }
+  a[href]::after { content: none !important; }
+}
+
+@page { margin: 16mm 14mm; }
+
+/* Podcast oynatıcı ilerleme çubuğu */
+.podcast-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--color-brand-600) var(--pct, 0%), #e2e8f0 var(--pct, 0%));
+  cursor: pointer;
+}
+.podcast-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid var(--color-brand-600);
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.25);
+}
+.podcast-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid var(--color-brand-600);
+}
+.podcast-range:focus-visible {
+  outline: 2px solid var(--color-brand-300);
+  outline-offset: 4px;
+}
+
+/* Anasayfa: kareli defter zemini ve fosforlu kalem */
+.kareli {
+  background-color: #e8f4f7;
+  background-image: linear-gradient(#cfe6ed 1px, transparent 1px), linear-gradient(90deg, #cfe6ed 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.marker {
+  padding: 0.12em 0.2em;
+  margin: 0 -0.2em;
+  border-radius: 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(var(--marker, #ffe76b), var(--marker, #ffe76b)) no-repeat 0 0 / 0% 100%;
+}
+.marker[data-on="true"] {
+  color: var(--color-ink);
+  font-weight: 600;
+  background-size: 100% 100%;
+  animation: marker-swipe 0.7s cubic-bezier(.3,.7,.3,1);
+}
+.hero-marker {
+  margin: 0 -0.12em;
+  padding: 0 0.12em;
+  background: linear-gradient(#ffe45c, #ffe45c) no-repeat 0 74% / 100% 58%;
+  animation: hero-swipe 0.9s 0.15s cubic-bezier(.3,.7,.3,1) backwards;
+}
+@keyframes hero-swipe { from { background-size: 0% 58%; } to { background-size: 100% 58%; } }
+@keyframes marker-swipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .marker[data-on="true"], .hero-marker { animation: none; }
+}
+.exam-link {
+  background: linear-gradient(#ffe76b, #ffe76b) no-repeat 0 78% / 0% 38%;
+  transition: background-size 0.3s ease-out;
+}
+.exam-link:hover, .exam-link:focus-visible { background-size: 100% 38%; }
+
+/* Anasayfa örneğindeki çizgili defter sayfası */
+.defter {
+  --yazi: 1.2rem;
+  --satir: 1.55rem;
+  padding: var(--satir) 0.75rem var(--satir) calc(var(--satir) + 0.6rem);
+  font-size: var(--yazi);
+  font-weight: 700;
+  line-height: var(--satir);
+  color: #14485c;
+  border-radius: 0.25rem;
+  background:
+    linear-gradient(90deg, transparent var(--satir), #eba9a9 var(--satir), #eba9a9 calc(var(--satir) + 1.5px), transparent calc(var(--satir) + 1.5px)),
+    repeating-linear-gradient(#fbfaf2 0, #fbfaf2 calc(var(--satir) - 1.5px), #c2dbe4 calc(var(--satir) - 1.5px), #c2dbe4 var(--satir));
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
+}
+.defter .marker { padding-block: 0; }
+.defter .marker[data-on="true"] { color: #0c3342; }
+@media (min-width: 640px) {
+  .defter { --yazi: 1.45rem; --satir: 1.9rem; }
+}
