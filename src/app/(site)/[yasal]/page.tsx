@@ -49,7 +49,6 @@ export default async function LegalPage({ params }: PageProps<"/[yasal]">) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">
       <h1 className="text-4xl font-extrabold tracking-tight">{page.title}</h1>
-      <p className="mt-2 text-sm text-slate-500">Bu metin bir taslaktır; yayına almadan önce hukuki danışmanınla gözden geçirmelisin.</p>
       <div className="mt-10 space-y-8">
         {page.sections.map((s) => (
           <section key={s.h}>
