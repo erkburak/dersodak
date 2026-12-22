@@ -14,6 +14,9 @@ export const sql =
     idle_timeout: 20,
     connect_timeout: 15,
     prepare: false, // Supabase transaction pooler ile uyumlu
+    // Pooler, aynı bağlantıda cevabı beklenmeden art arda gönderilen sorgularda takılıyor
+    // (sorgu "ClientRead" durumunda kalıyor, sayfa hiç açılmıyor). Bağlantı başına tek sorgu gönder.
+    max_pipeline: 1,
     transform: { undefined: null },
   });
 
